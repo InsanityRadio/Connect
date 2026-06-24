@@ -1,0 +1,42 @@
+{
+  "name": "connect",
+  "version": "0.0.1",
+  "description": "Insanity Radio social media + calling system",
+  "main": "src/index.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@fluentui/react": "^8.0.0",
+    "@fortawesome/fontawesome-svg-core": "^1.2.19",
+    "@fortawesome/free-solid-svg-icons": "^5.9.0",
+    "@fortawesome/react-fontawesome": "0.1.11",
+    "@player.js/core": "^0.0.3",
+    "hls.js": "^1.1.2",
+    "http-proxy-middleware": "2.0.9",
+    "lottie-react": "^2.1.0",
+    "react": "16.14.0",
+    "react-dnd": "8.0.3",
+    "react-dnd-html5-backend": "8.0.3",
+    "react-dom": "16.14.0",
+    "react-router-dom": "^5.2.0",
+    "react-scripts": "^4.0.3",
+    "sip.js": "^0.21.2",
+    "uuid": "8.3.2"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

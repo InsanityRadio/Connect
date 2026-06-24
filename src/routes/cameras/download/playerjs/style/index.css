@@ -1,0 +1,388 @@
+.player-js_root {
+	background: #000;
+	width: 100%;
+	height: 100%;
+	position: relative;
+	min-height: 400px;
+}
+
+.player-js_root:focus, .player {
+	outline: none;
+}
+
+.player-js_video {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.player-js_video > video::-webkit-media-controls {
+    display:none !important;
+}
+
+.player-js_video > video {
+	width: 100%;
+	height: 100%;
+}
+
+.player-js_transport {
+	position: absolute;
+	bottom: 0;
+	width: 100%;
+	width: calc(100% - 10px);
+	display: flex;
+	flex-direction: column;
+	padding: 0 5px 0px;
+}
+
+.player-js_controls {
+	display: flex;
+}
+
+.player-js_left_controls, .player-js_right_controls {
+	display: flex;
+	padding: 0 5px 0 8px;
+}
+
+.player-js_right_controls {
+	padding-right: 8px;
+}
+
+.player-js_time {
+	display: flex;
+	flex: 1;
+}
+
+.player-js_transport_button {
+	background: none;
+	border: none;
+	-webkit-appearance: none;
+	cursor: pointer;
+	width: 48px;
+	height: 48px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #FFF;
+	opacity: 0.9;
+	transition: opacity 0.05s;
+}
+
+.player-js_transport_button:hover, .player-js_transport_button:active {
+	opacity: 1;
+}
+
+.player-js_transport_button svg path {
+	fill: currentColor;
+	stroke: currentColor;
+}
+
+.player-js_volume_slider {
+	display: flex;
+	align-items: center;
+	padding-top: 10px;
+	overflow: hidden;
+	padding-left: 2px;
+	padding-right: 10px;
+	width: 80px;
+}
+
+.player-js_volume_contain {
+	width: 0;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	transition: width 0.2s;
+}
+
+.player-js_volume_contain:focus, .player-js_volume_visible, .player-js_volume_contain:hover {
+	width: 80px;
+}
+
+.player-js_seek_hit, .player-js_volume_hit {
+	cursor: pointer;
+	display: flex;
+	width: 100%;
+	height: 16px;
+	position: relative;
+	z-index: 9;
+	top: -5px;
+	align-items: center;
+	background: transparent;;
+}
+
+.player-js_seek_hit:hover .player-js_seek {
+	height: 5px;
+}
+
+.player-js_seek, .player-js_volume_base {
+	height: 3px;
+	transition: height 0.1s;
+	width: 100%;
+	width: calc(100% - 10px);
+	margin: 0 5px;
+	position: relative;
+}
+
+.player-js_seek_base {
+	background: rgba(255, 255, 255, 0.2);
+	width: 100%;
+}
+
+.player-js_seek_base, .player-js_seek_buffered, .player-js_seek_scrubbar, .player-js_seek_current, .player-js_volume_current {
+	height: 100%;
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+
+.player-js_seek_buffered, .player-js_volume_base, .player-js_seek_scrubbar {
+	background: rgba(255, 255, 255, 0.3);
+}
+
+.player-js_seek_scrubbar {
+	opacity: 0;
+}
+
+.player-js_seek_current, .player-js_volume_current {
+	background: #FFF;
+	position: relative;
+}
+
+.player-js_seek_scrub, .player-js_volume_scrub {
+	position: absolute;
+	right: 0;
+	top: 50%;
+	margin-top: -6px;
+	margin-right: -6px;
+	height: 12px;
+	width: 12px;
+	transform: scale(0.01);
+	opacity: 0;
+	border-radius: 100%;
+	transition: all 0.05s;
+	box-shadow: 0px 0.5px 1px 2px rgba(0, 0, 0, 0.05);
+	background: #FFF;
+}
+
+.player-js_volume_scrub {
+	background: #fff;
+	transform: unset !important;
+	opacity: 1;
+}
+
+
+.player-js_seek_hit > * {
+	pointer-events: none;
+}
+
+.player-js_seek_hit:hover .player-js_seek_scrub, .player-js_seek_hit:active .player-js_seek_scrub {
+	transform: scale(1);
+	opacity: 1;
+}
+
+.player-js_seek_hit:hover .player-js_seek_scrubbar {
+	opacity: 1;
+}
+
+.player-js_seek_hit:focus .player-js_seek_scrub, .player-js_seek_scrub:focus, .player-js_seek_scrub:focus-within {
+	background: #FFF !important;
+}
+
+.player-js_transport {
+	transition: opacity 0.05s;
+	opacity: 1;
+}
+
+.player-js_transport_hide:not(:hover) {
+	transition: opacity 0.5s;
+	opacity: 0;
+}
+
+
+.player-js_transport_contain {
+	background: transparent;
+	width: 100%;
+	height: 100%;
+	position: absolute;
+}
+
+.player-js_seeking .player-js_seek_current {
+	transition: none;
+}
+
+.player-js_transport_controls_gradient {
+	background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.55) 100%);
+	height: 98px;
+	position: absolute;
+	bottom: 0;
+	width: 100%;
+	left: 0;
+}
+
+.player-js_foreground_state_change {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 40px;
+	height: 40px;
+	margin: -30px 0 0 -20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 100%;
+	color: #FFF;
+	background: rgba(50, 50, 50, 0.9);
+	opacity: 0;
+}
+
+.player-js_foreground_buffering {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 60px;
+	height: 60px;
+	margin-left: -30px;
+	margin-top: -30px;
+	transform: scale(1.2);
+	opacity: 0.7;
+	color: #FFF !important;
+}
+
+.player-js_foreground_buffering svg * {
+	stroke: currentColor !important;
+}
+
+.player-js_time_units {
+	display: flex;
+	user-select: none;
+	align-items: center;
+	color: #FFF;
+}
+
+.player-js_time_units span {
+	padding: 0 3px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+	font-size: 10pt;
+}
+
+.mute_btn svg path {
+	stroke: unset !important;
+}
+
+.player-js_seek_disabled {
+	pointer-events: none !important;
+}
+
+.player-js_seek_hit:hover .player-js_seek_label {
+	opacity: 1;
+}
+
+.player-js_seek_label {
+	position: absolute;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+	transition: all 0.05s;
+	opacity: 0;
+	bottom: 20px;
+	background: rgba(50, 50, 50, 0.9);
+	padding: 5px 5px 6px;
+	border-radius: 2px;
+	text-align: center;
+	width: 48px;
+	font-size: 9pt;
+	color: #FFF;
+	height: 1em;
+}
+
+.player-js_settings_overlay {
+	position: absolute;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+	transition: all 0.05s;
+	opacity: 1;
+	min-width: 100px;
+	overflow: hidden;
+	overflow: clip;
+	height: 0px;
+	bottom: 60px;
+	right: 10px;
+	color: #fff;
+	background: rgba(30, 30, 30, 0.9);
+
+}
+
+.player-js_settings_content {
+	padding: 10px;
+}
+
+.player-js_settings_open {
+	height: var(--height);
+}
+
+.player-js_bitrate_level {
+	padding: 5px 0;
+	font-size: 9pt;
+	cursor: pointer;
+	opacity: 0.9;
+}
+
+.player-js_bitrate_level:hover {
+	opacity: 1;
+}
+
+.player-js_settings_option {
+	font-size: 10pt;
+	display: flex;
+	min-width: 130px;
+	align-items: center;
+	user-select: none;
+	cursor: pointer;
+	opacity: 0.9;
+}
+
+.player-js_settings_option:hover {
+	opacity: 1;
+}
+
+.player-js_settings_option span {
+	padding: 2px 10px 0 0;
+}
+
+.player-js_settings_option div {
+	flex: 1;
+}
+
+.player-js_settings_option div + div {
+	font-size: 8pt;
+}
+
+.player-js_settings_content {
+	overflow-x: hidden;
+	overflow-y: clip;
+	width: 125px;
+}
+
+.player-js_settings_contain {
+	display: flex;
+	height: 20px;
+}
+
+.player-js_settings_contain.index_1 {
+	height: auto;
+}
+
+.player-js_settings_contain.index_1 > *:first-child {
+	margin-left: -135px;
+}
+
+.player-js_settings_contain > * {
+	flex: 0;
+	width: 125px;
+	margin-right: 10px;
+	transition: all 0.2s;
+}
+
+.player-js_settings_contain > * + * {
+	margin-left: 10px;
+}
